@@ -1,0 +1,286 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #0d1117;
+    color: #e6edf3;
+    line-height: 1.5;
+    padding-bottom: 40px;
+}
+
+.topo {
+    text-align: center;
+    padding: 36px 20px;
+    background-color: #161b22;
+    border-bottom: 1px solid #30363d;
+}
+
+.topo h1 {
+    color: #58a6ff;
+    margin-bottom: 8px;
+}
+
+.topo p {
+    color: #8b949e;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.container {
+    max-width: 900px;
+    margin: 28px auto;
+    padding: 0 16px;
+}
+
+.card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.formulario h2 {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+}
+
+.linha-dupla {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    color: #e6edf3;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+textarea {
+    font-family: monospace;
+    margin-bottom: 12px;
+    resize: vertical;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-primario {
+    background-color: #238636;
+    color: #fff;
+}
+
+.btn-primario:hover {
+    background-color: #2ea043;
+}
+
+.filtros {
+    margin-bottom: 20px;
+}
+
+.barra-busca {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.barra-busca button {
+    background-color: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+}
+
+.categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    text-decoration: none;
+    color: #c9d1d9;
+    background-color: #21262d;
+    border: 1px solid #30363d;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.tag.ativa {
+    background-color: #1f6feb;
+    border-color: #1f6feb;
+    color: #fff;
+}
+
+/* Lista expansível de nomes dos READMEs */
+.lista-nomes {
+    margin-top: 14px;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.lista-nomes summary {
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #e6edf3; /* Título claro e legível */
+    list-style: none;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+.lista-nomes summary:hover {
+    background-color: #21262d;
+}
+
+.lista-nomes ul {
+    list-style: none;
+    border-top: 1px solid #30363d;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.lista-nomes li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: #ffffff;
+    border-bottom: 1px solid #30363d;
+    transition: background-color 0.15s;
+}
+
+.lista-nomes li:last-child a {
+    border-bottom: none;
+}
+
+.lista-nomes li a:hover {
+    background-color: #21262d;
+}
+
+.lista-nomes .nome-titulo {
+    color: #ffffff;
+}
+
+.lista-nomes .badge {
+    margin-bottom: 0;
+}
+
+.readme-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #1f6feb33;
+    color: #58a6ff;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.acoes {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-copiar {
+    background-color: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+}
+
+.btn-excluir {
+    background-color: #da363322;
+    color: #f85149;
+    border: 1px solid #f8514955;
+}
+
+.readme-conteudo {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 14px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9rem;
+    color: #c9d1d9;
+}
+
+.vazio {
+    text-align: center;
+    color: #8b949e;
+    padding: 32px;
+}
+
+/* Responsividade para celulares e telas menores */
+@media (max-width: 600px) {
+    .topo {
+        padding: 24px 16px;
+    }
+
+    .container {
+        margin: 16px auto;
+        padding: 0 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .linha-dupla {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-busca {
+        flex-direction: column;
+    }
+
+    .barra-busca button,
+    .btn-primario {
+        width: 100%;
+    }
+
+    .readme-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acoes {
+        justify-content: flex-end;
+    }
+}

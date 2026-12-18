@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device=width, initial-scale=1.0">
+        <title>Instruções-dev</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+
+    <body>
+        <header class="topo">
+            <h1>Development-Instructions</h1>
+                <p>Armazenar Arquivos <strong>README.md</strong> é a melhor forma de se lembrar de instruções do terminal 
+            e de atividades do dia dia do programador</p>
+        </header>
+
+            <!-- Formulário para adicionar novo README -->
+            <main class="container">
+                <div>
+                <section class="card Formulario">
+                    <h2>+ README.md</h2>
+                        <form action="{{ url_for('adicionar') }}" method="POST">
+                            <input type="text" name="titulo" placeholder="Titulo (Ex: Projeto FastAPI)" required>
+
+                            <input list="listar-categorias" name="categoria" placeholder="Categoria (Ex: Git; Django)" required>
+                            <datalist id="listar-categorias">
+                                {% for cat in categorias %}
+                                    <option value="{{ cat }}"></option>
+                                {% endfor %}
+                                <option value="Docker"></option>
+                                <option value="Django"></option>
+                                <option value="Git"></option>
+                                <option value="Flask"></option>
+                                <option value="FastAPI"></option>
+                                <option value="Linux"></option>
+                                <option value="Gerais"></option>
+                                <option value="Lembretes"></option>
+                            </datalist>
+                </div>
+
+                <textarea name="conteudo" rows="6" placeholder="Cole aqui suas instruções em texto ou Markdown..." required></textarea>
+                <button type="submit" class="btn-primario">Salvar no Cofre</button>
+                <br>
+
+            </form>
+        </section>
+                       
+        <!-- Barra de busca e filtros por categoria -->
+<section class="filtros">
+    <br>
+    <form action="{{ url_for('index') }}" method="GET" class="barra-busca">
+        {% if categoria_ativa %}
+            <input type="hidden" name="categoria" value="{{ categoria_ativa }}">
+        {% endif %}
+        <input type="text" name="busca" value="{{ busca }}" placeholder="Buscar por título ou conteúdo...">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <div class="categorias">
+        <a href="{{ url_for('index') }}" class="tag {% if not categoria_ativa %}ativa{% endif %}">Todas</a>
+        {% for cat in categorias %}
+            <a href="{{ url_for('index', categoria=cat) }}" class="tag {% if categoria_ativa == cat %}ativa{% endif %}">
+                {{ cat }}
+            </a>
+        {% endfor %}
+    </div>
+
+    {% if readmes %}
+    <details class="lista-nomes">
+        <summary>📄 Ver lista de READMEs salvos ({{ readmes|length }})</summary>
+        <ul>
+            {% for item in readmes %}
+                <li>
+                    <a href="#readme-{{ item.id }}">
+                        <span class="nome-titulo">{{ item.titulo }}</span>
+                        <span class="badge">{{ item.categoria }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </details>
+    {% endif %}
+</section>
+
+        <!-- Lista de READMEs salvos -->
+        <section class="lista-readmes">
+            {% if readmes %}
+                {% for item in readmes %}
+                    <article class="card readme-card">
+                        <div class="readme-header">
+                            <div>
+                                <span class="badge">{{ item.categoria }}</span>
+                                <h3>{{ item.titulo }}</h3>
+                            </div>
+                            <div class="acoes">
+                                <button type="button" class="btn-copiar" data-target="conteudo-{{ item.id }}">Copiar</button>
+                                <form action="{{ url_for('excluir', readme_id=item.id) }}" method="POST" onsubmit="return confirm('Excluir este README?');">
+                                    <button type="submit" class="btn-excluir">Excluir</button>
+                                </form>
+                            </div>
+                        </div>
+                        <pre id="conteudo-{{ item.id }}" class="readme-conteudo">{{ item.conteudo }}</pre>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p class="vazio">Nenhum README encontrado. Adicione o primeiro acima!</p>
+            {% endif %}
+        </section>
+    </main>
+        <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    </body>
+</html>
