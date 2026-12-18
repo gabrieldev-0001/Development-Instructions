@@ -1,9 +1,11 @@
 import sqlite3
+import os
 from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 DB_NAME = "cofre.db"
-
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_NAME = os.path.join(BASE_DIR, "cofre.db")
 
 def get_db():
     conn = sqlite3.connect(DB_NAME)
@@ -24,6 +26,7 @@ def init_db():
             )
         """)
 
+init_db()
 
 @app.route("/")
 def index():
